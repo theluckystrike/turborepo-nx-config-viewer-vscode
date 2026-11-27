@@ -1,0 +1,320 @@
+{
+  "name": "zovo-turborepo-nx-config-viewer",
+  "displayName": "Turborepo & Nx Config Viewer",
+  "description": "Inspect turbo.json, nx.json, project.json and pnpm-workspace.yaml files offline in VS Code: task pipeline dependency graph, cache inputs and outputs audit, env and passThroughEnv inspector, and workspace package map with zero cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/turborepo-nx-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/turborepo-nx-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/turborepo-nx-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "turborepo",
+    "turbo.json",
+    "nx",
+    "nx.json",
+    "project.json",
+    "pnpm-workspace.yaml",
+    "monorepo",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-monoview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-monoview.viewer",
+        "displayName": "Turborepo & Nx Config Viewer",
+        "selector": [
+          {
+            "filenamePattern": "turbo.json"
+          },
+          {
+            "filenamePattern": "nx.json"
+          },
+          {
+            "filenamePattern": "project.json"
+          },
+          {
+            "filenamePattern": "pnpm-workspace.yaml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoMonoview.openWith",
+        "title": "Open in Turborepo & Nx Config Viewer",
+        "category": "Turborepo & Nx Config Viewer",
+        "icon": "$(layers)"
+      },
+      {
+        "command": "zovoMonoview.openSample",
+        "title": "Open the Sample turbo.json File",
+        "category": "Turborepo & Nx Config Viewer"
+      },
+      {
+        "command": "zovoMonoview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Turborepo & Nx Config Viewer"
+      },
+      {
+        "command": "zovoMonoview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Turborepo & Nx Config Viewer"
+      },
+      {
+        "command": "zovoMonoview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Turborepo & Nx Config Viewer"
+      },
+      {
+        "command": "zovoMonoview.auditMonorepoConfig",
+        "title": "Audit Turborepo & Nx config (Pro, 1 free try)",
+        "category": "Turborepo & Nx Config Viewer"
+      },
+      {
+        "command": "zovoMonoview.diffMonorepoConfigs",
+        "title": "Compare two monorepo configs (Pro, 1 free try)",
+        "category": "Turborepo & Nx Config Viewer"
+      },
+      {
+        "command": "zovoMonoview.exportTaskInventory",
+        "title": "Export task & cache inventory (Pro, 1 free try)",
+        "category": "Turborepo & Nx Config Viewer"
+      },
+      {
+        "command": "zovoMonoview.zovoPro.auditMonorepoConfig",
+        "title": "Zovo Pro: Audit Turborepo & Nx config"
+      },
+      {
+        "command": "zovoMonoview.zovoPro.diffMonorepoConfigs",
+        "title": "Zovo Pro: Compare two monorepo configs"
+      },
+      {
+        "command": "zovoMonoview.zovoPro.exportTaskInventory",
+        "title": "Zovo Pro: Export task & cache inventory"
+      },
+      {
+        "command": "zovoMonoview.zovoTitle.auditMonorepoConfig",
+        "title": "Zovo Pro: Audit Turborepo & Nx config"
+      },
+      {
+        "command": "zovoMonoview.zovoTitle.diffMonorepoConfigs",
+        "title": "Zovo Pro: Compare two monorepo configs"
+      },
+      {
+        "command": "zovoMonoview.zovoTitle.exportTaskInventory",
+        "title": "Zovo Pro: Export task & cache inventory"
+      },
+      {
+        "command": "zovoMonoview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMonoview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMonoview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMonoview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMonoview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMonoview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoMonoview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoMonoview.zovoTitle.auditMonorepoConfig",
+          "when": "activeCustomEditorId == 'zovo-monoview.viewer' && config.zovoMonoview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoMonoview.zovoTitle.diffMonorepoConfigs",
+          "when": "activeCustomEditorId == 'zovo-monoview.viewer' && config.zovoMonoview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoMonoview.zovoTitle.exportTaskInventory",
+          "when": "activeCustomEditorId == 'zovo-monoview.viewer' && config.zovoMonoview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoMonoview.openWith",
+          "when": "resourceFilename =~ /^(turbo\\.json|nx\\.json|project\\.json|pnpm-workspace\\.yaml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoMonoview.zovoPro.auditMonorepoConfig",
+          "when": "resourceFilename =~ /^(turbo\\.json|nx\\.json|project\\.json|pnpm-workspace\\.yaml)$/i && !explorerResourceIsFolder && config.zovoMonoview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoMonoview.zovoPro.diffMonorepoConfigs",
+          "when": "resourceFilename =~ /^(turbo\\.json|nx\\.json|project\\.json|pnpm-workspace\\.yaml)$/i && !explorerResourceIsFolder && config.zovoMonoview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoMonoview.zovoPro.exportTaskInventory",
+          "when": "resourceFilename =~ /^(turbo\\.json|nx\\.json|project\\.json|pnpm-workspace\\.yaml)$/i && !explorerResourceIsFolder && config.zovoMonoview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoMonoview.auditMonorepoConfig",
+          "when": "config.zovoMonoview.showProTools"
+        },
+        {
+          "command": "zovoMonoview.diffMonorepoConfigs",
+          "when": "config.zovoMonoview.showProTools"
+        },
+        {
+          "command": "zovoMonoview.exportTaskInventory",
+          "when": "config.zovoMonoview.showProTools"
+        },
+        {
+          "command": "zovoMonoview.zovoPro.auditMonorepoConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoMonoview.zovoPro.diffMonorepoConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoMonoview.zovoPro.exportTaskInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoMonoview.zovoTitle.auditMonorepoConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoMonoview.zovoTitle.diffMonorepoConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoMonoview.zovoTitle.exportTaskInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Turborepo & Nx Config Viewer",
+      "properties": {
+        "zovoMonoview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Turborepo & Nx Config Viewer."
+        },
+        "zovoMonoview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Configuration entries shown on one page."
+        },
+        "zovoMonoview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (monorepo config audit, config diff and task inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoMonoview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 monorepo config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoMonoview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.monoview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoMonoview.start",
+        "title": "Get started with Turborepo & Nx Config Viewer",
+        "description": "Inspect turbo.json, nx.json, project.json and pnpm-workspace.yaml files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Turborepo or Nx config file",
+            "description": "Click any turbo.json, nx.json, project.json or pnpm-workspace.yaml file in the Explorer, or run Open in Turborepo & Nx Config Viewer.\n[Open the sample turbo.json file](command:zovoMonoview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A turbo.json file open in the viewer showing task pipeline dependencies, cache inputs and outputs, env and passThroughEnv variables, and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoMonoview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
