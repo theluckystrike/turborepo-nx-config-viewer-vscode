@@ -7,8 +7,7 @@ Inspect `turbo.json`, `nx.json`, `project.json` and `pnpm-workspace.yaml` files 
 ## What it opens
 
 - `turbo.json` Turborepo v1 (`pipeline`) and v2 (`tasks`) configuration files.
-- `nx.json` Nx workspace configuration (`targetDefaults`, `namedInputs`, `plugins`, `workspaceLayout`).
-- `project.json` Nx per-project target and executor definitions.
+- `nx.json` and `project.json` Nx workspace (`targetDefaults`, `namedInputs`, `workspaceLayout`) and per-project target files.
 - `pnpm-workspace.yaml` pnpm workspace package globs and version catalogs.
 - Any matching file via the Command Palette or Explorer context menu (Open in Turborepo & Nx Config Viewer).
 - Nothing to install, no Turbo or Nx CLI invoked, no cloud or network calls.
